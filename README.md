@@ -219,6 +219,7 @@ mcp-supabase/
 - This server uses the **service role key** which bypasses Supabase Row Level Security. Only use it in trusted environments.
 - Never expose this server publicly over HTTP without authentication.
 - Always use environment variables for credentials — never hardcode them.
+- Tool calls are logged to stderr by tool name and argument name only. Values are left out because they can contain passwords and personal data. The app running this server may keep its own log of the messages it sends.
 
 ---
 

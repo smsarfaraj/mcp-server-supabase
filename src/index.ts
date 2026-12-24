@@ -20,13 +20,15 @@ async function main() {
   // Connect via stdio (works with Claude Desktop & Claude Code)
   const transport = new StdioServerTransport();
 
-  // Log every tool call to stderr for visibility (stderr doesn't pollute the JSON-RPC stream)
+  // Log every tool call to stderr for visibility (stderr doesn't pollute the JSON-RPC stream).
+  // Argument names only, never values: they can hold passwords, tokens and personal data,
+  // and the MCP host may save stderr to a log file.
   transport.onmessage = (msg) => {
     const m = msg as { method?: string; params?: { name?: string; arguments?: unknown } };
     if (m.method === "tools/call") {
       process.stderr.write(
         `\n[mcp-supabase] 🔧 Tool called: ${m.params?.name}\n` +
-        `[mcp-supabase]    Args: ${JSON.stringify(m.params?.arguments, null, 2)}\n`
+        `[mcp-supabase]    Args (values hidden): ${Object.keys(m.params?.arguments ?? {}).join(", ") || "none"}\n`
       );
     }
   };
