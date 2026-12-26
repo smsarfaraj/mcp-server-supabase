@@ -7,7 +7,7 @@
 
 ## What is this?
 
-This is a **Model Context Protocol (MCP) Server** built in TypeScript. It connects to your Supabase project and exposes 18 tools that Claude (or any MCP client) can call to interact with your database, manage users, and work with file storage — all through natural language.
+This is a **Model Context Protocol (MCP) Server** built in TypeScript. It connects to your Supabase project and exposes 19 tools that Claude (or any MCP client) can call to interact with your database, manage users, and work with file storage — all through natural language.
 
 ### What is MCP?
 
@@ -27,7 +27,7 @@ When you ask Claude *"How many users signed up this week?"*, Claude calls the `a
 
 ## Features
 
-### Database Tools (5 tools)
+### Database Tools (6 tools)
 | Tool | Description |
 |------|-------------|
 | `db_list_tables` | List all tables and their columns in your public schema |
@@ -135,7 +135,7 @@ Add the following:
 }
 ```
 
-Restart Claude Desktop. The 18 tools will appear in the tools menu (🔨 icon).
+Restart Claude Desktop. The 19 tools will appear in the tools menu (🔨 icon).
 
 ---
 
