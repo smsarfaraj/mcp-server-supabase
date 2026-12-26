@@ -86,6 +86,7 @@ claude mcp list
 ### Database
 | Tool | Description |
 |------|-------------|
+| `db_list_tables` | List all tables and their columns in your public schema |
 | `db_query` | SELECT rows with filters, ordering, pagination |
 | `db_insert` | INSERT (or UPSERT) one or more rows |
 | `db_update` | UPDATE rows matching a column/value filter |
