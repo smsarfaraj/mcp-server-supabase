@@ -98,9 +98,9 @@ Here is the complete picture of what was built and how the pieces connect:
 │                  mcp-supabase (Child Process)                │
 │                                                             │
 │   MCP Server                                                │
-│   Registers 18 tools: db_*, auth_*, storage_*              │
+│   Registers 19 tools: db_*, auth_*, storage_*              │
 │                                                             │
-│   tools/database.ts  → 5 tools (query, insert, update...)  │
+│   tools/database.ts  → 6 tools (query, insert, update...)  │
 │   tools/auth.ts      → 6 tools (list users, create...)     │
 │   tools/storage.ts   → 7 tools (list files, upload...)     │
 └──────────────────────┬──────────────────────────────────────┘
@@ -685,7 +685,7 @@ async listTools(): Promise<MCPTool[]> {
 }
 ```
 
-`this.client.listTools()` sends `{ "method": "tools/list" }` to the server and returns the parsed response. The server replies with all 18 tools, each with its name, description, and Zod-generated JSON schema. We map the result to a simpler shape for use in `server.ts`.
+`this.client.listTools()` sends `{ "method": "tools/list" }` to the server and returns the parsed response. The server replies with all 19 tools, each with its name, description, and Zod-generated JSON schema. We map the result to a simpler shape for use in `server.ts`.
 
 #### Calling a Tool
 
@@ -811,7 +811,7 @@ app.post("/api/chat", async (req, res) => {
 
 **Step by step:**
 
-1. We fetch all 18 MCP tools and convert them to Anthropic's tool format
+1. We fetch all 19 MCP tools and convert them to Anthropic's tool format
 2. We build the message history (previous turns + new user message)
 3. We call Claude's API, passing the tools so Claude knows what's available
 4. Claude responds — either with a final answer (`end_turn`) or with tool calls (`tool_use`)
@@ -968,7 +968,7 @@ Let's trace exactly what happens from the moment you run `npm start` in mcp-clie
 - The MCP handshake runs over stdin/stdout
 - `connected = true`
 
-Now `listTools()` sends `tools/list` and returns all 18 tools.
+Now `listTools()` sends `tools/list` and returns all 19 tools.
 
 **Step 4 — User asks a question**
 
